@@ -241,6 +241,39 @@ const views = {
     ];
   },
 
+  async 'Abonnements'() {
+    const d = await call(db.rpc('admin_subscriptions'));
+    const s = d.settings;
+    const price = el('input', { type: 'number', min: 1, value: s.monthly_price });
+    const trial = el('input', { type: 'number', min: 0, value: s.trial_days });
+    const how = el('input', { maxLength: 600, value: s.how_to_pay, placeholder: 'CCP / BaridiMob : numéro, nom…' });
+    const enforce = el('select', {}, el('option', { value: '', textContent: 'Non : les cuisines restent ouvertes sans payer', selected: !s.enforce }), el('option', { value: '1', textContent: 'Oui : paiement obligatoire pour ouvrir', selected: s.enforce }));
+    const pay = (c) => action('Enregistrer un paiement', async () => {
+      const months = Number(window.prompt(`Nombre de mois payés par ${c.kitchen_name} ?`, '1'));
+      if (!months) throw new Error('Annulé');
+      const amount = Number(window.prompt('Montant REÇU en DA ?', String(months * s.monthly_price)));
+      if (!amount) throw new Error('Annulé');
+      const reference = window.prompt('Référence du reçu (CCP, BaridiMob, numéro de quittance) ?');
+      if (!reference) throw new Error('Annulé');
+      await call(db.rpc('admin_record_payment', { p_cook_id: c.id, p_months: months, p_amount: amount, p_reference: reference }));
+    });
+    return [
+      el('div', { className: 'cards' }, card('Revenus des abonnements', money(d.revenue)), card('Cuisines validées', d.cooks.length), card('Abonnements actifs', d.cooks.filter((c) => c.paid_until && new Date(c.paid_until) > new Date()).length)),
+      el('h2', { textContent: 'Cuisines' }),
+      table(['Cuisine', 'Téléphone', 'Actif jusqu’au', 'Code', 'Invité par', 'Invités / payants', ''], d.cooks.map((c) => [
+        c.kitchen_name, c.phone, c.paid_until ? date(c.paid_until) : '—', c.referral_code, c.invited_by, `${c.invited} / ${c.paying}`, pay(c)])),
+      el('h2', { textContent: 'Paiements et mois offerts' }),
+      table(['Date', 'Cuisine', 'Type', 'Mois', 'Montant', 'Référence', ''], d.payments.map((p) => [
+        date(p.created_at), p.kitchen_name, p.kind === 'reward' ? 'Mois offert (invitations)' : 'Paiement', String(p.months), money(p.amount), p.reference,
+        p.voided_at ? 'Annulé' : p.kind === 'payment' ? action('Annuler', () => call(db.rpc('admin_void_payment', { p_payment_id: p.id })), { danger: true, confirm: 'Annuler ce paiement ? La durée et les récompenses seront recalculées.' }) : null])),
+      el('h2', { textContent: 'Réglages' }),
+      el('div', { className: 'form' },
+        el('label', {}, 'Prix par mois (DA)', price), el('label', {}, 'Essai gratuit après validation (jours)', trial),
+        el('label', {}, 'Comment payer (affiché aux cuisinières)', how), el('label', {}, 'Paiement obligatoire ?', enforce),
+        action('Enregistrer les réglages', () => call(db.rpc('admin_set_subscription', { p_price: Number(price.value), p_trial_days: Number(trial.value), p_enforce: !!enforce.value, p_how_to_pay: how.value })), { confirm: 'Appliquer ces réglages ?' })),
+    ];
+  },
+
   async 'Tarif livraison'() {
     const p = await call(db.from('pricing').select('base_fee, included_km, per_km, max_fee').single());
     const field = (label, value, step) => {
