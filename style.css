@@ -1,0 +1,35 @@
+:root { --green: #214427; --orange: #ee8f2e; --cream: #fcf9ef; --ink: #1f2a20; --muted: #66705f; --line: #e6e1d2; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.45 system-ui, "Segoe UI", Arial, sans-serif; background: var(--cream); color: var(--ink); }
+[hidden] { display: none !important; }
+h1, h2 { color: var(--green); margin: 12px 0; }
+h2 { font-size: 18px; }
+#login { max-width: 340px; margin: 8vh auto; text-align: center; padding: 0 16px; }
+#login form { display: grid; gap: 12px; text-align: left; }
+label { display: grid; gap: 4px; font-weight: 600; }
+input, select { font: inherit; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: #fff; width: 100%; }
+button { font: inherit; font-weight: 600; cursor: pointer; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--green); background: var(--green); color: #fff; }
+button.ghost { background: transparent; color: var(--green); }
+button.danger { background: #b3261e; border-color: #b3261e; }
+button:disabled { opacity: .5; cursor: default; }
+header { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; padding: 10px 20px; background: #fff; border-bottom: 1px solid var(--line); }
+nav { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; }
+nav button { background: transparent; color: var(--ink); border-color: transparent; }
+nav button.active { background: var(--green); color: #fff; }
+#view, #status { max-width: 1150px; margin: 0 auto; padding: 0 20px; }
+#view { padding-bottom: 40px; }
+#status { min-height: 24px; padding-top: 6px; color: var(--muted); }
+.error, #status.error { color: #b3261e; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+.card b { display: block; font-size: 24px; color: var(--green); }
+.card span { color: var(--muted); }
+.table { overflow-x: auto; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+th { color: var(--muted); font-weight: 600; white-space: nowrap; }
+td .row { display: flex; gap: 6px; flex-wrap: wrap; }
+.bar { display: block; height: 10px; border-radius: 5px; background: var(--orange); border: 0; }
+progress { width: 160px; height: 10px; accent-color: var(--orange); }
+.form { display: grid; gap: 12px; max-width: 420px; }
+.empty { padding: 20px; color: var(--muted); }

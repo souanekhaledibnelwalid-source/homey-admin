@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <!-- Only our own files may run, and the page may only talk to our backend. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://rbchbtxsfnybevotbgcb.supabase.co http://127.0.0.1:54321; base-uri 'none'; form-action 'none'">
+  <title>Homey Admin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="login" hidden>
+    <img src="logo.png" alt="Homey" width="160">
+    <h1>Administration</h1>
+    <form id="loginForm">
+      <label>E-mail <input id="email" type="email" autocomplete="username" required></label>
+      <label>Mot de passe <input id="password" type="password" autocomplete="current-password" required></label>
+      <button type="submit">Se connecter</button>
+      <p id="loginError" class="error" role="alert"></p>
+    </form>
+  </section>
+
+  <main id="app" hidden>
+    <header>
+      <img src="logo.png" alt="Homey" width="64">
+      <nav id="tabs"></nav>
+      <button id="logout" class="ghost">Se déconnecter</button>
+    </header>
+    <p id="status" role="status"></p>
+    <div id="view"></div>
+  </main>
+
+  <script src="vendor/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
