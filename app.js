@@ -126,7 +126,10 @@ const views = {
         u.full_name, u.email, u.phone, u.role, u.wilaya, `${u.completed_orders} / ${u.cancel_count}`, date(u.created_at),
         u.role === 'admin'
           ? buttons(u.id === myId ? 'Vous' : action('Retirer admin', () => call(db.rpc('admin_set_admin', { p_user_id: u.id, p_admin: false })), { ghost: true, confirm: `Retirer les droits de ${u.email} ?` }))
-          : buttons(block(u.id, u.full_name || u.email, u.is_blocked), action('Rendre admin', () => call(db.rpc('admin_set_admin', { p_user_id: u.id, p_admin: true })), { ghost: true, confirm: `Donner TOUS les droits d’administration à ${u.email} ?` }))])),
+          : buttons(block(u.id, u.full_name || u.email, u.is_blocked), action('Nouveau mot de passe', async () => {
+            const password = await call(db.rpc('admin_reset_password', { p_user_id: u.id }));
+            window.prompt(`Mot de passe temporaire de ${u.email}. Copiez-le maintenant : il ne sera plus affiché.`, password);
+          }, { ghost: true, confirm: `Avez-vous VÉRIFIÉ que c’est bien cette personne (appel au ${u.phone || 'numéro du compte'}) ? Son ancien mot de passe sera remplacé et tous ses appareils déconnectés.` }), action('Rendre admin', () => call(db.rpc('admin_set_admin', { p_user_id: u.id, p_admin: true })), { ghost: true, confirm: `Donner TOUS les droits d’administration à ${u.email} ?` }))])),
     ];
   },
 
@@ -243,6 +246,7 @@ const views = {
 
   async 'Abonnements'() {
     const d = await call(db.rpc('admin_subscriptions'));
+    const support = el('input', { maxLength: 100, value: await call(db.rpc('support_contact')), placeholder: 'WhatsApp 0550…, ou e-mail' });
     const s = d.settings;
     const price = el('input', { type: 'number', min: 1, value: s.monthly_price });
     const trial = el('input', { type: 'number', min: 0, value: s.trial_days });
@@ -266,6 +270,8 @@ const views = {
       table(['Date', 'Cuisine', 'Type', 'Mois', 'Montant', 'Référence', ''], d.payments.map((p) => [
         date(p.created_at), p.kitchen_name, p.kind === 'reward' ? 'Mois offert (invitations)' : 'Paiement', String(p.months), money(p.amount), p.reference,
         p.voided_at ? 'Annulé' : p.kind === 'payment' ? action('Annuler', () => call(db.rpc('admin_void_payment', { p_payment_id: p.id })), { danger: true, confirm: 'Annuler ce paiement ? La durée et les récompenses seront recalculées.' }) : null])),
+      el('h2', { textContent: 'Contact du support (affiché dans l’application)' }),
+      el('div', { className: 'form' }, support, action('Enregistrer le contact', () => call(db.rpc('admin_set_support_contact', { p_contact: support.value })))),
       el('h2', { textContent: 'Réglages' }),
       el('div', { className: 'form' },
         el('label', {}, 'Prix par mois (DA)', price), el('label', {}, 'Essai gratuit après validation (jours)', trial),
