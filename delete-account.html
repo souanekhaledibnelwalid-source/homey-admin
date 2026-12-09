@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homey – Supprimer mon compte / حذف الحساب</title>
+<style>
+  body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;max-width:760px;margin:0 auto;padding:24px;line-height:1.6;color:#2b211c;background:#fff8f1}
+  h1{color:#214427} section{margin-bottom:2.5em}
+  .ar{direction:rtl;text-align:right}
+  a{color:#214427}
+</style>
+</head>
+<body>
+<section lang="fr">
+<h1>Homey – Supprimer mon compte</h1>
+<p><b>Dans l'application :</b> ouvrez <b>Paramètres → Supprimer mon compte</b> et confirmez. La suppression est immédiate.</p>
+<p><b>Sans l'application :</b> écrivez-nous (<b class="contact">…</b>) depuis l'adresse e-mail liée au compte, avec l'objet « Suppression de compte Homey ». Nous supprimons le compte sous 30 jours.</p>
+<p><b>Supprimé :</b> profil, cuisine, plats, stories, messages, avis rédigés, favoris, photos et vidéos envoyées, position.</p>
+<p><b>Conservé :</b> les commandes passées, de façon anonyme, pour l'autre partie (cuisinière ou client) et la comptabilité. La suppression est refusée tant qu'une commande est en cours.</p>
+<p><a href="privacy.html">Politique de confidentialité</a></p>
+</section>
+<section lang="ar" class="ar">
+<h1>هومي – حذف حسابي</h1>
+<p><b>من التطبيق:</b> افتحوا <b>الإعدادات ← حذف حسابي</b> وأكّدوا. الحذف فوري.</p>
+<p><b>بدون التطبيق:</b> راسلونا (<b class="contact">…</b>) من البريد المرتبط بالحساب بعنوان «حذف حساب هومي». نحذف الحساب خلال 30 يوماً.</p>
+<p><b>يُحذف:</b> الملف الشخصي والمطبخ والأطباق والقصص والرسائل والتقييمات المكتوبة والمفضلة والصور والفيديوهات والموقع.</p>
+<p><b>يُحفظ:</b> الطلبات السابقة بشكل مجهول للطرف الآخر وللمحاسبة. لا يمكن الحذف أثناء وجود طلب جارٍ.</p>
+<p><a href="privacy.html">سياسة الخصوصية</a></p>
+</section>
+<script>
+fetch('https://rbchbtxsfnybevotbgcb.supabase.co/rest/v1/rpc/support_contact', {
+  method: 'POST',
+  headers: { apikey: 'sb_publishable_SfrR6fmAIb3pDrc4LQvfng_gdDQP9D-', 'Content-Type': 'application/json' },
+  body: '{}'
+}).then(r => r.json()).then(v => {
+  const t = (typeof v === 'string' && v.trim()) ? v.trim() : '(contact à venir / سيُضاف قريباً)';
+  document.querySelectorAll('.contact').forEach(e => { e.textContent = t; });
+}).catch(() => {});
+</script>
+</body>
+</html>
